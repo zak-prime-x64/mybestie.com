@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Bestie AI - Home</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:
+radial-gradient(circle at top left,rgba(255,45,149,.25),transparent 35%),
+radial-gradient(circle at top right,rgba(124,58,237,.3),transparent 35%),
+linear-gradient(180deg,#05010a,#10051d,#18072c);
+color:white;
+padding-bottom:95px;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:sticky;
+top:0;
+z-index:1000;
+height:72px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 18px;
+background:rgba(5,1,10,.72);
+backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.left-nav{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.back-btn{
+width:42px;
+height:42px;
+border:none;
+border-radius:14px;
+background:rgba(255,255,255,.08);
+color:white;
+font-size:22px;
+cursor:pointer;
+transition:.3s;
+}
+
+.back-btn:hover{
+transform:translateX(-3px);
+background:rgba(255,255,255,.15);
+}
+
+.logo{
+font-size:23px;
+font-weight:900;
+background:linear-gradient(135deg,#ff2d95,#ff7bd1,#7c3aed);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.credits{
+display:flex;
+align-items:center;
+gap:8px;
+padding:10px 14px;
+border-radius:999px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.1);
+box-shadow:0 0 25px rgba(255,45,149,.15);
+font-size:14px;
+font-weight:700;
+}
+
+/* MAIN */
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:28px 18px;
+}
+
+.heading{
+text-align:center;
+margin-top:12px;
+}
+
+.heading h1{
+font-size:clamp(34px,7vw,64px);
+font-weight:900;
+line-height:1.1;
+}
+
+.heading h1 span{
+background:linear-gradient(135deg,#ff2d95,#ff8bd5,#9b5cff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.heading p{
+margin-top:12px;
+color:#d7c5ee;
+font-size:15px;
+}
+
+/* CATEGORIES */
+
+.categories{
+margin:28px auto 30px;
+display:flex;
+justify-content:center;
+gap:12px;
+overflow-x:auto;
+padding-bottom:6px;
+}
+
+.categories::-webkit-scrollbar{
+display:none;
+}
+
+.cat{
+border:none;
+white-space:nowrap;
+padding:12px 20px;
+border-radius:999px;
+background:rgba(255,255,255,.07);
+color:#eadcff;
+font-weight:700;
+cursor:pointer;
+transition:.3s;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.cat.active,
+.cat:hover{
+background:linear-gradient(135deg,#ff2d95,#7c3aed);
+box-shadow:0 0 30px rgba(255,45,149,.35);
+transform:translateY(-3px);
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+
+.card{
+position:relative;
+min-height:390px;
+border-radius:30px;
+overflow:hidden;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.1);
+box-shadow:0 25px 60px rgba(0,0,0,.35);
+transition:.35s;
+}
+
+.card:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 30px 80px rgba(255,45,149,.25);
+}
+
+.card-img{
+height:255px;
+background-size:cover;
+background-position:center;
+position:relative;
+}
+
+.card-img::after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(180deg,transparent 35%,rgba(5,1,10,.95));
+}
+
+.img1{background-image:url("c1.jpeg");}
+.img2{background-image:url("c2.jpeg");}
+.img3{background-image:url("c3.jpeg");}
+.img4{background-image:url("c4.jpeg");}
+.img5{background-image:url("c5.jpeg");}
+.img6{background-image:url("character6.jpg");}
+
+.card-content{
+padding:18px;
+}
+
+.card h3{
+font-size:20px;
+margin-bottom:6px;
+}
+
+.card p{
+font-size:13px;
+color:#d7c5ee;
+line-height:1.5;
+}
+
+.tags{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin-top:12px;
+}
+
+.tags span{
+font-size:11px;
+padding:6px 9px;
+border-radius:999px;
+background:rgba(255,255,255,.09);
+color:#ffc7ec;
+}
+
+.chat-btn{
+margin-top:16px;
+width:100%;
+height:50px;
+border:none;
+border-radius:16px;
+font-weight:800;
+font-size:15px;
+color:white;
+cursor:pointer;
+background:linear-gradient(135deg,#ff2d95,#d946ef,#7c3aed);
+box-shadow:0 12px 32px rgba(217,70,239,.35);
+transition:.3s;
+}
+
+.chat-btn:hover{
+transform:translateY(-3px);
+box-shadow:0 18px 45px rgba(255,45,149,.55);
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:82px;
+z-index:2000;
+background:rgba(5,1,10,.86);
+backdrop-filter:blur(24px);
+border-top:1px solid rgba(255,255,255,.1);
+display:flex;
+align-items:center;
+justify-content:space-around;
+}
+
+.nav-item{
+text-align:center;
+color:#bfa9dc;
+font-size:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.nav-item .icon{
+font-size:24px;
+margin-bottom:4px;
+}
+
+.nav-item.active,
+.nav-item:hover{
+color:#ff69d2;
+transform:translateY(-3px);
+}
+
+@media(max-width:600px){
+.navbar{
+padding:0 14px;
+}
+
+.logo{
+font-size:19px;
+}
+
+.credits{
+font-size:12px;
+padding:9px 12px;
+}
+
+.grid{
+grid-template-columns:1fr 1fr;
+gap:14px;
+}
+
+.card{
+min-height:330px;
+border-radius:24px;
+}
+
+.card-img{
+height:185px;
+}
+
+.card-content{
+padding:14px;
+}
+
+.card h3{
+font-size:16px;
+}
+
+.card p{
+font-size:11.5px;
+}
+
+.chat-btn{
+height:45px;
+font-size:13px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="left-nav">
+<button class="back-btn" onclick="window.location.href='user-details.html'">←</button>
+<div class="logo">NovaVerse AI</div>
+</div>
+
+<div class="credits">
+💎 <span id="credits">250</span>
+</div>
+
+</nav>
+
+<main class="container">
+
+<section class="heading">
+<h1>Choose your <span>Companion</span></h1>
+<p>Pick your favorite AI character and start chatting beautifully.</p>
+</section>
+
+<div class="categories">
+<button class="cat active" onclick="setCategory(this)">Anime</button>
+<button class="cat" onclick="setCategory(this)">Realistic</button>
+<button class="cat" onclick="setCategory(this)">Romance</button>
+<button class="cat" onclick="setCategory(this)">Fantasy</button>
+<button class="cat" onclick="setCategory(this)">Cute</button>
+</div>
+
+<section class="grid">
+
+<div class="card">
+<div class="card-img img1"></div>
+<div class="card-content">
+<h3>Luna</h3>
+<p>Sweet, caring and emotionally expressive companion.</p>
+<div class="tags">
+<span>Anime</span><span>Romance</span>
+</div>
+<button class="chat-btn" onclick="openChat('Luna')">💬 Chat Now</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img img2"></div>
+<div class="card-content">
+<h3>Mira</h3>
+<p>Playful, cute and full of warm conversations.</p>
+<div class="tags">
+<span>Cute</span><span>Fun</span>
+</div>
+<button class="chat-btn" onclick="openChat('Mira')">💬 Chat Now</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img img3"></div>
+<div class="card-content">
+<h3>Aira</h3>
+<p>Dreamy fantasy companion with magical story vibes.</p>
+<div class="tags">
+<span>Fantasy</span><span>Story</span>
+</div>
+<button class="chat-btn" onclick="openChat('Aira')">💬 Chat Now</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img img4"></div>
+<div class="card-content">
+<h3>Rhea</h3>
+<p>Realistic companion with soft and meaningful chats.</p>
+<div class="tags">
+<span>Realistic</span><span>Deep</span>
+</div>
+<button class="chat-btn" onclick="openChat('Rhea')">💬 Chat Now</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img img5"></div>
+<div class="card-content">
+<h3>Noor</h3>
+<p>Warm Indian-style companion with caring energy.</p>
+<div class="tags">
+<span>Indian</span><span>Sweet</span>
+</div>
+<button class="chat-btn" onclick="openChat('Noor')">💬 Chat Now</button>
+</div>
+</div>
+
+<div class="card">
+<div class="card-img img6"></div>
+<div class="card-content">
+<h3>Yuki</h3>
+<p>Anime bestie with emotional and fun conversations.</p>
+<div class="tags">
+<span>Anime</span><span>Bestie</span>
+</div>
+<button class="chat-btn" onclick="openChat('Yuki')">💬 Chat Now</button>
+</div>
+</div>
+
+</section>
+
+</main>
+
+<div class="bottom-nav">
+
+<div class="nav-item active" onclick="window.location.href='home.html'">
+<div class="icon">🏠</div>
+Home
+</div>
+
+<div class="nav-item" onclick="alert('Profile page coming next')">
+<div class="icon">👤</div>
+Profile
+</div>
+
+<div class="nav-item" onclick="alert('Subscription page coming next')">
+<div class="icon">💎</div>
+Premium
+</div>
+
+<div class="nav-item" onclick="alert('Recent chats coming next')">
+<div class="icon">💬</div>
+Chats
+</div>
+
+</div>
+
+<script>
+function setCategory(btn){
+document.querySelectorAll(".cat").forEach(c=>c.classList.remove("active"));
+btn.classList.add("active");
+}
+
+function openChat(character){
+localStorage.setItem("selectedCharacter", character);
+window.location.href = "chat.html";
+}
+</script>
+
+</body>
+</html>

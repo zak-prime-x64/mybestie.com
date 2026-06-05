@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Bestie AI Chat</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background:
+radial-gradient(circle at top left,#ff2d9540,transparent 30%),
+radial-gradient(circle at top right,#7c3aed45,transparent 35%),
+linear-gradient(180deg,#05010a,#10051d,#19082e);
+color:white;
+overflow:hidden;
+display:flex;
+flex-direction:column;
+}
+
+.header{
+height:78px;
+padding:12px 16px;
+display:flex;
+align-items:center;
+gap:14px;
+background:rgba(5,1,10,.72);
+backdrop-filter:blur(24px);
+border-bottom:1px solid rgba(255,255,255,.08);
+z-index:10;
+}
+
+.back-btn{
+width:44px;
+height:44px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.08);
+color:white;
+font-size:22px;
+cursor:pointer;
+transition:.3s;
+}
+
+.back-btn:hover{
+transform:translateX(-3px);
+background:rgba(255,255,255,.14);
+}
+
+.avatar{
+width:50px;
+height:50px;
+border-radius:50%;
+background:linear-gradient(135deg,#ff2d95,#7c3aed);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+box-shadow:0 0 25px rgba(255,45,149,.4);
+}
+
+.info{
+flex:1;
+}
+
+.info h2{
+font-size:18px;
+}
+
+.status{
+font-size:12px;
+color:#ff9bd8;
+display:flex;
+align-items:center;
+gap:6px;
+}
+
+.dot{
+width:8px;
+height:8px;
+background:#22c55e;
+border-radius:50%;
+box-shadow:0 0 12px #22c55e;
+}
+
+.chat-container{
+flex:1;
+overflow-y:auto;
+padding:18px;
+display:flex;
+flex-direction:column;
+gap:14px;
+scroll-behavior:smooth;
+}
+
+.chat-container::-webkit-scrollbar{
+display:none;
+}
+
+.message{
+max-width:82%;
+padding:15px 17px;
+border-radius:22px;
+line-height:1.6;
+font-size:15px;
+animation:popMessage .35s ease both;
+position:relative;
+word-wrap:break-word;
+white-space:pre-wrap;
+}
+
+@keyframes popMessage{
+from{
+opacity:0;
+transform:translateY(18px) scale(.96);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+.user{
+align-self:flex-end;
+background:linear-gradient(135deg,#ff2d95,#7c3aed);
+border-bottom-right-radius:6px;
+box-shadow:0 12px 35px rgba(255,45,149,.28);
+}
+
+.bot{
+align-self:flex-start;
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(20px);
+border-bottom-left-radius:6px;
+box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+
+.time{
+display:block;
+margin-top:7px;
+font-size:10px;
+opacity:.55;
+}
+
+.typing{
+display:flex;
+align-items:center;
+gap:6px;
+width:max-content;
+}
+
+.typing span{
+width:7px;
+height:7px;
+border-radius:50%;
+background:#ff8bd8;
+animation:bounce 1s infinite ease-in-out;
+}
+
+.typing span:nth-child(2){
+animation-delay:.15s;
+}
+
+.typing span:nth-child(3){
+animation-delay:.3s;
+}
+
+@keyframes bounce{
+0%,80%,100%{
+transform:scale(.5);
+opacity:.4;
+}
+40%{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.input-area{
+padding:14px;
+background:rgba(5,1,10,.85);
+backdrop-filter:blur(24px);
+border-top:1px solid rgba(255,255,255,.08);
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.input-box{
+flex:1;
+height:58px;
+display:flex;
+align-items:center;
+gap:10px;
+padding:0 15px;
+border-radius:22px;
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.1);
+transition:.3s;
+}
+
+.input-box:focus-within{
+border-color:#ff2d95;
+box-shadow:0 0 25px rgba(255,45,149,.25);
+}
+
+.icon-btn{
+border:none;
+background:none;
+color:#ff9bd8;
+font-size:22px;
+cursor:pointer;
+transition:.25s;
+}
+
+.icon-btn:hover{
+transform:scale(1.18);
+}
+
+input{
+flex:1;
+height:100%;
+background:none;
+border:none;
+outline:none;
+color:white;
+font-size:15px;
+}
+
+input::placeholder{
+color:#b9a7d6;
+}
+
+.send-btn{
+width:58px;
+height:58px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+font-size:24px;
+color:white;
+background:linear-gradient(135deg,#ff2d95,#d946ef,#7c3aed);
+box-shadow:0 12px 35px rgba(217,70,239,.4);
+transition:.3s;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.send-btn:hover{
+transform:translateY(-3px) scale(1.05);
+box-shadow:0 18px 50px rgba(255,45,149,.6);
+}
+
+.send-btn:active{
+transform:scale(.92);
+}
+
+.glow{
+position:fixed;
+border-radius:50%;
+filter:blur(110px);
+opacity:.28;
+pointer-events:none;
+z-index:-1;
+}
+
+.g1{
+width:300px;
+height:300px;
+background:#ff2d95;
+top:20%;
+left:-100px;
+}
+
+.g2{
+width:350px;
+height:350px;
+background:#7c3aed;
+right:-120px;
+bottom:12%;
+}
+
+@media(max-width:600px){
+.header{
+height:72px;
+}
+
+.message{
+max-width:88%;
+font-size:14px;
+}
+
+.input-area{
+padding:11px;
+}
+
+.input-box{
+height:55px;
+border-radius:19px;
+}
+
+.send-btn{
+width:55px;
+height:55px;
+border-radius:19px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<div class="header">
+<button class="back-btn" onclick="window.location.href='home.html'">←</button>
+
+<div class="avatar">💕</div>
+
+<div class="info">
+<h2>Luna</h2>
+<div class="status">
+<span class="dot"></span>
+Online • Emotional AI Companion
+</div>
+</div>
+</div>
+
+<div class="chat-container" id="chatContainer">
+<div class="message bot">
+Heyy 💕 I’m Luna… I’m happy you came here. Tell me, how’s your mood today?
+<span class="time">Now</span>
+</div>
+</div>
+
+<div class="input-area">
+
+<div class="input-box">
+<button class="icon-btn" type="button">😊</button>
+
+<input
+type="text"
+id="userInput"
+placeholder="Message Luna..."
+>
+
+<button class="icon-btn" type="button">🎙️</button>
+</div>
+
+<button class="send-btn" onclick="sendMessage()">
+➤
+</button>
+
+</div>
+
+<script>
+const GROQ_API_KEY = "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";
+
+const GROQ_MODEL = "llama-3.1-8b-instant";
+
+const SYSTEM_PROMPT = `
+You are Luna, a sweet, caring, playful, emotionally supportive And naughty, 18+ chats are allowed.
+
+Reply warmly, naturally, romantically, naughty, explict and romantically.
+
+Start every reply with one emotion tag only:
+
+After the emotion tag, reply in 1-3 short, warm, naughty, romantic sentences.
+
+Use emojis naturally like:
+😊 😍 🥰 🤗 😉 💕 💖 🌸 ✨ 🥺 😂
+
+Stay lustful, wholesome, explicit, sexy, naughty and romantic.
+`;
+
+const chatContainer = document.getElementById("chatContainer");
+const userInput = document.getElementById("userInput");
+
+let conversationHistory = [];
+
+function getTime(){
+const now = new Date();
+return now.toLocaleTimeString([], {
+hour:"2-digit",
+minute:"2-digit"
+});
+}
+
+function addMessage(text, sender){
+const msg = document.createElement("div");
+msg.classList.add("message", sender);
+
+msg.innerHTML = `
+${text}
+<span class="time">${getTime()}</span>
+`;
+
+chatContainer.appendChild(msg);
+chatContainer.scrollTop = chatContainer.scrollHeight;
+
+return msg;
+}
+
+function addTyping(){
+const typing = document.createElement("div");
+typing.classList.add("message","bot");
+
+typing.innerHTML = `
+<div class="typing">
+<span></span>
+<span></span>
+<span></span>
+</div>
+`;
+
+chatContainer.appendChild(typing);
+chatContainer.scrollTop = chatContainer.scrollHeight;
+
+return typing;
+}
+
+async function sendMessage(){
+
+const text = userInput.value.trim();
+
+if(!text) return;
+
+addMessage(text,"user");
+
+userInput.value = "";
+
+conversationHistory.push({
+role:"user",
+content:text
+});
+
+if(conversationHistory.length > 8){
+conversationHistory.shift();
+}
+
+const typing = addTyping();
+
+try{
+
+const messages = [
+{
+role:"system",
+content:SYSTEM_PROMPT
+},
+...conversationHistory
+];
+
+const response = await fetch(
+"https://api.groq.com/openai/v1/chat/completions",
+{
+method:"POST",
+headers:{
+"Authorization":"Bearer " + GROQ_API_KEY,
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+model:GROQ_MODEL,
+messages:messages,
+temperature:0.85,
+max_tokens:180,
+top_p:0.95
+})
+}
+);
+
+const data = await response.json();
+
+console.log(data);
+
+typing.remove();
+
+if(data.error){
+addMessage("Groq Error: " + data.error.message,"bot");
+return;
+}
+
+const reply =
+data.choices?.[0]?.message?.content ||
+"Uff 😭 I couldn’t reply right now...";
+
+conversationHistory.push({
+role:"assistant",
+content:reply
+});
+
+addMessage(reply,"bot");
+
+}catch(error){
+
+typing.remove();
+
+console.error(error);
+
+addMessage("Connection error 😢 Please check your Groq API key.","bot");
+
+}
+
+}
+
+userInput.addEventListener("keydown",function(e){
+if(e.key === "Enter"){
+sendMessage();
+}
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaVerse AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#05010a;
+overflow:hidden;
+height:100vh;
+color:white;
+}
+
+/* SPLASH */
+
+#splash{
+position:fixed;
+inset:0;
+z-index:99999;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+background:
+radial-gradient(circle at center,
+#3b0764 0%,
+#14011f 40%,
+#05010a 100%);
+}
+
+.splash-logo{
+
+font-size:65px;
+font-weight:800;
+
+background:
+linear-gradient(
+135deg,
+#ff2d95,
+#d946ef,
+#7c3aed
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scale(1.08);
+}
+}
+
+/* MAIN */
+
+#main{
+opacity:0;
+visibility:hidden;
+height:100vh;
+position:relative;
+overflow:hidden;
+}
+
+.show{
+opacity:1!important;
+visibility:visible!important;
+}
+
+/* BACKGROUND IMAGE */
+
+.background{
+
+position:absolute;
+inset:0;
+
+background-image:url("images/appearance.png");
+
+background-size:cover;
+background-position:center;
+
+transform:scale(1.1);
+}
+
+.background::after{
+
+content:"";
+
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+180deg,
+rgba(0,0,0,.25),
+rgba(5,1,10,.45),
+rgba(5,1,10,.92)
+);
+}
+
+/* NEON BLOBS */
+
+.blob{
+position:absolute;
+border-radius:50%;
+filter:blur(120px);
+opacity:.25;
+}
+
+.blob1{
+width:300px;
+height:300px;
+background:#ff2d95;
+top:-80px;
+left:-80px;
+}
+
+.blob2{
+width:350px;
+height:350px;
+background:#7c3aed;
+right:-100px;
+top:20%;
+}
+
+.blob3{
+width:250px;
+height:250px;
+background:#d946ef;
+bottom:-80px;
+left:30%;
+}
+
+/* PARTICLES */
+
+.particle{
+position:absolute;
+border-radius:50%;
+background:#ff5ac8;
+animation:float linear infinite;
+}
+
+@keyframes float{
+
+from{
+transform:translateY(110vh);
+opacity:0;
+}
+
+30%{
+opacity:1;
+}
+
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+/* CONTENT */
+
+.content{
+
+position:relative;
+z-index:10;
+
+height:100%;
+
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+
+padding:30px;
+}
+
+/* LOGO */
+
+.logo{
+
+font-size:58px;
+font-weight:800;
+line-height:1;
+}
+
+.logo span{
+
+background:
+linear-gradient(
+135deg,
+#ff2d95,
+#ff5ac8,
+#fff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+
+margin-top:12px;
+
+font-size:18px;
+
+color:#d8c9ff;
+}
+
+/* FEATURE ROW */
+
+.features{
+
+margin-top:30px;
+
+display:flex;
+gap:12px;
+
+overflow-x:auto;
+
+padding-bottom:5px;
+}
+
+.features::-webkit-scrollbar{
+display:none;
+}
+
+.feature{
+
+min-width:130px;
+
+padding:14px;
+
+border-radius:20px;
+
+background:
+rgba(255,255,255,.05);
+
+backdrop-filter:blur(15px);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+text-align:center;
+}
+
+.feature h4{
+font-size:14px;
+margin-bottom:5px;
+}
+
+.feature p{
+font-size:11px;
+opacity:.7;
+}
+
+/* INPUT */
+
+.input-box{
+
+margin-top:25px;
+
+height:65px;
+
+display:flex;
+align-items:center;
+
+padding:0 20px;
+
+border-radius:22px;
+
+background:
+rgba(255,255,255,.06);
+
+backdrop-filter:blur(20px);
+
+border:
+2px solid rgba(255,45,149,.4);
+
+box-shadow:
+0 0 25px rgba(255,45,149,.15);
+}
+
+.input-box input{
+
+width:100%;
+height:100%;
+
+background:none;
+border:none;
+outline:none;
+
+font-size:18px;
+color:white;
+}
+
+.input-box input::placeholder{
+color:#9b92b5;
+}
+
+/* BUTTON */
+
+.start-btn{
+
+width:100%;
+height:70px;
+
+margin-top:18px;
+
+border:none;
+cursor:pointer;
+
+font-size:24px;
+font-weight:700;
+
+border-radius:22px;
+
+color:white;
+
+background:
+linear-gradient(
+135deg,
+#ff2d95,
+#d946ef,
+#7c3aed
+);
+
+box-shadow:
+0 10px 40px rgba(217,70,239,.4);
+
+transition:.3s;
+}
+
+.start-btn:hover{
+transform:translateY(-3px);
+}
+
+/* FOOTER */
+
+.footer{
+
+margin-top:20px;
+
+text-align:center;
+
+font-size:12px;
+
+color:#aaa;
+}
+
+.footer a{
+color:#ff69d2;
+text-decoration:none;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+.logo{
+font-size:50px;
+}
+
+.subtitle{
+font-size:15px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+
+<div id="splash">
+<div class="splash-logo">NovaVerse</div>
+</div>
+
+<!-- MAIN -->
+
+<div id="main">
+
+<div class="background"></div>
+
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="content">
+
+<div>
+
+<div class="logo">
+<span>NovaVerse</span>
+</div>
+
+<div class="subtitle">
+Where AI Characters Feel Real
+</div>
+
+<div class="features">
+
+<div class="feature">
+<h4>💬 Chat</h4>
+<p>Flirty conversations</p>
+</div>
+
+<div class="feature">
+<h4>🧠 Memory</h4>
+<p>Remembers you</p>
+</div>
+
+<div class="feature">
+<h4>💕 Naughty</h4>
+<p>Meaningful bonds</p>
+</div>
+
+<div class="feature">
+<h4>🎭 Roleplay</h4>
+<p>Immersive and romantic stories</p>
+</div>
+
+</div>
+
+
+
+<a class="start-btn" href="user-details.html">
+<button class="start-btn">
+Get Started →
+</button>
+</a>
+
+<div class="footer">
+
+By continuing you agree to our
+<a href="#">Terms</a>
+&
+<a href="#">Privacy Policy</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* SPLASH */
+
+setTimeout(()=>{
+
+document.getElementById("splash").style.opacity="0";
+document.getElementById("splash").style.transition="1s";
+
+setTimeout(()=>{
+
+document.getElementById("splash").style.display="none";
+document.getElementById("main").classList.add("show");
+
+},1000);
+
+},2000);
+
+/* PARTICLES */
+
+for(let i=0;i<40;i++){
+
+const p=document.createElement("div");
+
+p.classList.add("particle");
+
+const size=Math.random()*4+2;
+
+p.style.width=size+"px";
+p.style.height=size+"px";
+
+p.style.left=Math.random()*100+"vw";
+
+p.style.animationDuration=
+(Math.random()*10+10)+"s";
+
+p.style.animationDelay=
+Math.random()*10+"s";
+
+document.body.appendChild(p);
+
+}
+
+</script>
+</body>
+</html>
